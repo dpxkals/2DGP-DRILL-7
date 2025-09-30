@@ -41,6 +41,10 @@ class Zombie:
 class Ball:
     def __init__(self):
         self.x, self.y = random.randint(100,700), 599
+    def update(self):
+        pass
+    def draw(self):
+        pass
 
 class Grass:
     def __init__(self):
