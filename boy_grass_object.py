@@ -47,7 +47,12 @@ class Ball:
         else:
             self.image = load_image('ball41x41.png')
     def update(self):
-        self.y -= random.randint(1,10)
+        self.y -= random.randint(1, 10)
+        if self.y < 65 and self.select == 0:
+            self.y = 65
+        elif self.y < 75 and self.select == 1:
+            self.y = 75
+
         pass
     def draw(self):
         self.image.draw(self.x, self.y)
