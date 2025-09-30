@@ -1,7 +1,6 @@
 from pico2d import *
 import random
 
-
 # Game object class here
 # 1. 객체의 도출 - 추상화
 # 2. 속성을 도출 - 추상화
@@ -17,11 +16,9 @@ class Boy:
     def update(self):
         self.x += 5
         self.frame = (self.frame + 1) % 8
-        pass
 
     def draw(self):
         self.image.clip_draw(self.frame*100,0,100,100,self.x,90)
-        pass
 
 class Zombie:
     def __init__(self):
@@ -46,6 +43,7 @@ class Ball:
             self.image = load_image('ball21x21.png')
         else:
             self.image = load_image('ball41x41.png')
+
     def update(self):
         self.y -= random.randint(1, 10)
         if self.y < 65 and self.select == 0:
@@ -53,10 +51,8 @@ class Ball:
         elif self.y < 75 and self.select == 1:
             self.y = 75
 
-        pass
     def draw(self):
         self.image.draw(self.x, self.y)
-        pass
 
 class Grass:
     def __init__(self):
@@ -66,7 +62,6 @@ class Grass:
 
     def draw(self):
         self.image.draw(400, 30)
-        pass
 
 def handle_events():
     global running
@@ -79,7 +74,6 @@ def handle_events():
 
 
 open_canvas()
-
 
 def reset_world():
 
@@ -109,7 +103,6 @@ reset_world()
 def update_world():
     for game_object in world:
         game_object.update()
-    pass
 
 
 def render_world():
@@ -117,8 +110,6 @@ def render_world():
     for game_object in world:
         game_object.draw()
     update_canvas()
-    pass
-
 
 while running:
     handle_events()
