@@ -38,20 +38,10 @@ class Zombie:
         self.image.clip_draw(self.frame * frame_width, 0, frame_width, frame_height,
                              self.x, self.y, frame_width // 2, frame_height // 2)
 
-class SmallBall:
+class Ball:
     def __init__(self):
         self.x, self.y = random.randint(100,700), 599
         self.image = load_image('ball21x21.png')
-    def update(self):
-        pass
-    def draw(self):
-        self.image.draw(self.x, self.y)
-        pass
-
-class BigBall:
-    def __init__(self):
-        self.x, self.y = random.randint(100,700), 599
-        self.image = load_image('ball41x41.png')
     def update(self):
         pass
     def draw(self):
@@ -100,11 +90,8 @@ def reset_world():
     zombie = Zombie()
     world.append(zombie)
 
-    small_ball = SmallBall()
-    world.append(small_ball)
-
-    big_ball = BigBall()
-    world.append(big_ball)
+    ball = Ball()
+    world.append(ball)
 
 
 reset_world()
