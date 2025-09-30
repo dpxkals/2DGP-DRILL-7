@@ -83,14 +83,13 @@ def reset_world():
     grass = Grass()
     world.append(grass)
 
-    global team
     team = [Boy() for _ in range(11)]
     world += team
 
     zombie = Zombie()
     world.append(zombie)
 
-    ball = Ball()
+    ball = [Ball() for _ in range(20)]
     world.append(ball)
 
 
