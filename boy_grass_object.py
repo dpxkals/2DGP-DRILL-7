@@ -48,6 +48,16 @@ class SmallBall:
         self.image.draw(self.x, self.y)
         pass
 
+class BigBall:
+    def __init__(self):
+        self.x, self.y = random.randint(100,700), 599
+        self.image = load_image('ball41x41.png')
+    def update(self):
+        pass
+    def draw(self):
+        self.image.draw(self.x, self.y)
+        pass
+
 class Grass:
     def __init__(self):
         self.image = load_image('grass.png')
@@ -90,8 +100,11 @@ def reset_world():
     zombie = Zombie()
     world.append(zombie)
 
-    ball = SmallBall()
-    world.append(ball)
+    small_ball = SmallBall()
+    world.append(small_ball)
+
+    big_ball = BigBall()
+    world.append(big_ball)
 
 
 reset_world()
