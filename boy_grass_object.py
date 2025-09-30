@@ -38,6 +38,10 @@ class Zombie:
         self.image.clip_draw(self.frame * frame_width, 0, frame_width, frame_height,
                              self.x, self.y, frame_width // 2, frame_height // 2)
 
+class Ball:
+    def __init__(self):
+        self.x, self.y = random.randint(100,700), 599
+
 class Grass:
     def __init__(self):
         self.image = load_image('grass.png')
@@ -79,6 +83,9 @@ def reset_world():
 
     zombie = Zombie()
     world.append(zombie)
+
+    ball = Ball()
+    world.append(ball)
 
 
 reset_world()
