@@ -39,13 +39,16 @@ class Ball:
     def __init__(self):
         self.x, self.y = random.randint(100,700), 599
         self.select = random.randint(0,1)
+        self.ty = random.randint(1, 10)
         if self.select == 0:
             self.image = load_image('ball21x21.png')
         else:
             self.image = load_image('ball41x41.png')
 
+
+
     def update(self):
-        self.y -= random.randint(1, 10)
+        self.y -= self.ty
         if self.y < 65 and self.select == 0:
             self.y = 65
         elif self.y < 75 and self.select == 1:
